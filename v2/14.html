@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container { position: relative; width: 1280px; height: 720px; overflow: hidden; background-color: #F4F7FC; color: #0B162C; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container * { box-sizing: border-box; }
+.slide-container p, .slide-container h1, .slide-container h2, .slide-container h3 { margin: 0; }
+.deco1 { position: absolute; left: 840px; top: -260px; width: 640px; height: 640px; border-radius: 50%; background: #EAF1F9; z-index: 1; }
+.deco2 { position: absolute; left: -200px; top: 450px; width: 520px; height: 520px; border-radius: 50%; background: #E6EEF8; z-index: 1; }
+.label { position: absolute; left: 80px; top: 36px; font-size: 14px; color: #2F6BFF; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; z-index: 5; }
+.label i { margin-right: 8px; }
+.title { position: absolute; left: 80px; top: 62px; width: 1120px; font-size: 32px; font-weight: 900; line-height: 1.3; z-index: 5; }
+.title em { font-style: normal; color: #2F6BFF; }
+.lead { position: absolute; left: 80px; top: 112px; width: 1120px; font-size: 16px; color: #475569; font-weight: 500; z-index: 5; }
+.src { position: absolute; left: 80px; right: 80px; bottom: 16px; font-size: 11px; color: #94A3B8; z-index: 5; line-height: 1.5; }
+.area { position: absolute; left: 80px; top: 150px; width: 1120px; height: 500px; z-index: 5; }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.msg { position: absolute; left: 80px; width: 1120px; height: 64px; border-radius: 12px; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; box-shadow: 0 8px 24px rgba(47,107,255,0.3); z-index: 6; }
+.msg.navy { background: #0B162C; box-shadow: 0 8px 24px rgba(11,22,44,0.25); }
+.msg.red { background: #EF4444; box-shadow: 0 8px 24px rgba(239,68,68,0.3); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.a { opacity: 0; }
+.slide-container.animate-start .a { animation: k13up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .pop { animation: k13pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.slide-container.animate-start .left { animation: k13left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .d1 { animation-delay: 0.3s; }
+.slide-container.animate-start .d2 { animation-delay: 0.6s; }
+.slide-container.animate-start .d3 { animation-delay: 0.9s; }
+.slide-container.animate-start .d4 { animation-delay: 1.2s; }
+.slide-container.animate-start .d5 { animation-delay: 1.5s; }
+.slide-container.animate-start .d6 { animation-delay: 1.8s; }
+.slide-container.animate-start .d7 { animation-delay: 2.1s; }
+.slide-container.animate-start .d8 { animation-delay: 2.4s; }
+.slide-container.animate-start .d9 { animation-delay: 2.7s; }
+.slide-container.animate-start .d10 { animation-delay: 3.0s; }
+.slide-container.animate-start .d11 { animation-delay: 3.3s; }
+.slide-container.animate-start .d12 { animation-delay: 3.6s; }
+@keyframes k13up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes k13pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes k13left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes k13pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes k13blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.tabs { position: absolute; left: 0; top: 0; display: flex; gap: 10px; }
+.tab { border: 2px solid #CBD5E1; background: #fff; color: #475569; border-radius: 999px; padding: 8px 20px; font-size: 15px; font-weight: 800; cursor: pointer; font-family: inherit; transition: all 0.25s; }
+.tab:hover { border-color: #2F6BFF; color: #2F6BFF; }
+.tab.on { background: #2F6BFF; border-color: #2F6BFF; color: #fff; }
+.tabhint { position: absolute; right: 0; top: 10px; font-size: 13px; font-weight: 800; color: #64748B; }
+.cols { position: absolute; left: 0; top: 56px; width: 1120px; display: flex; gap: 18px; }
+.cl { flex: 1; height: 380px; padding: 18px 20px; position: relative; }
+.cl .hd { display: flex; align-items: center; justify-content: space-between; }
+.cl .hd p { font-size: 18px; font-weight: 900; }
+.cl .no { font-size: 30px; font-weight: 900; color: #E2E8F0; }
+.cl .how { display: inline-block; margin-top: 4px; font-size: 13px; font-weight: 900; padding: 3px 10px; border-radius: 6px; }
+.ngok { display: flex; align-items: center; gap: 10px; margin-top: 12px; }
+.ngok .tg { flex: none; width: 40px; text-align: center; font-size: 13px; font-weight: 900; color: #fff; border-radius: 6px; padding: 4px 0; }
+.ngok .tx { font-size: 15px; font-weight: 700; line-height: 1.4; }
+.ng .tx { color: #94A3B8; text-decoration: line-through; }
+.rv { margin-top: 14px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px; }
+.rv .who { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; color: #64748B; }
+.rv .who b { width: 26px; height: 26px; border-radius: 50%; background: #CBD5E1; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; }
+.rv .body { font-size: 15px; font-weight: 700; margin-top: 8px; line-height: 1.55; }
+.rv .body mark, .rp .body mark { background: linear-gradient(transparent 55%, #FDE68A 55%); color: inherit; }
+.att { display: flex; gap: 8px; margin-top: 10px; }
+.att span { font-size: 12px; font-weight: 800; background: #E6EEF8; color: #1E40AF; padding: 4px 10px; border-radius: 6px; }
+.rp { margin-top: 14px; border-left: 4px solid #10B981; background: #ECFDF5; border-radius: 0 12px 12px 0; padding: 12px 14px; }
+.rp .who { font-size: 12px; font-weight: 800; color: #047857; }
+.rp .body { font-size: 15px; font-weight: 700; margin-top: 6px; line-height: 1.6; }
+.foot { position: absolute; left: 20px; right: 20px; bottom: 16px; font-size: 13px; font-weight: 800; color: #2F6BFF; }
+.pane { display: none; }
+.pane.on { display: flex; }
+.pane.on .cl { animation: k13up 0.6s cubic-bezier(0.16,1,0.3,1) both; }
+.pane.on .cl:nth-child(2) { animation-delay: 0.15s; }
+.pane.on .cl:nth-child(3) { animation-delay: 0.3s; }
+.warn { position: absolute; left: 0; top: 446px; width: 1120px; font-size: 13px; font-weight: 700; color: #B45309; display: none; }
+
+</style>
+</head>
+<body style="user-select: none;">
+<div class="slide-container">
+
+<div class="deco1"></div><div class="deco2"></div>
+<p class="label a"><i class="fas fa-pen-nib"></i>Chapter 04 ・ How to Teach AI</p>
+<h2 class="title a">AIに伝わる書き方は、<em>3つの場所で違う</em></h2>
+<div class="area a d1" style="top:130px; height:470px;">
+  <div class="tabs"><button class="tab on" data-i="0">飲食店</button><button class="tab" data-i="1">美容・サロン</button><button class="tab" data-i="2">クリニック・歯科</button></div>
+  <p class="tabhint"><i class="fas fa-hand-pointer" style="color:#2F6BFF; margin-right:6px;"></i>業種を切り替えられます</p>
+  <div class="cols pane on" data-i="0">
+  <div class="cl card"><div class="hd"><p><i class="fas fa-bullhorn" style="color:#2F6BFF; margin-right:8px;"></i>お店の発信（SNS）</p><span class="no">01</span></div>
+    <span class="how" style="background:#E6EEF8; color:#1E40AF;">事実と数字で伝える</span>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">駅から近いです！</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">駅から徒歩3分（300m）</span></div>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">お肉が美味しいです</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">〇〇県産A5黒毛和牛を使用</span></div>
+    <p class="foot">AIが学ぶ：サービス・最新情報</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-star" style="color:#F59E0B; margin-right:8px;"></i>お客様の口コミ</p><span class="no">02</span></div>
+    <span class="how" style="background:#FEF3C7; color:#92400E;">「主観」を学習させる</span>
+    <div class="rv"><p class="who"><b>K</b>お客様の口コミ ★★★★★</p><p class="body"><mark>お肉がとても柔らかかった！</mark>個室で<mark>女子会</mark>にぴったりでした</p>
+      <div class="att"><span><i class="fas fa-image" style="margin-right:4px;"></i>写真つき</span><span><i class="fas fa-video" style="margin-right:4px;"></i>動画つき</span></div></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-check" style="color:#10B981; margin-right:6px;"></i>キーワード＋写真・動画が◎</p>
+    <p class="foot">AIが学ぶ：人が感じたサービスの感想</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-reply" style="color:#10B981; margin-right:8px;"></i>口コミへの返信</p><span class="no">03</span></div>
+    <span class="how" style="background:#D1FAE5; color:#065F46;">「こだわり」を学習させる</span>
+    <div class="rp"><p class="who"><i class="fas fa-store" style="margin-right:6px;"></i>オーナーからの返信</p><p class="body">ありがとうございます！柔らかさの秘密は、<mark>〇〇県産のA5黒毛和牛を店内で14日間熟成</mark>させていることです。</p></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-eye" style="color:#2F6BFF; margin-right:6px;"></i>返信もAIは読んでいる</p>
+    <p class="foot">AIが学ぶ：サービスの詳細</p></div>
+</div><div class="cols pane" data-i="1">
+  <div class="cl card"><div class="hd"><p><i class="fas fa-bullhorn" style="color:#2F6BFF; margin-right:8px;"></i>お店の発信（SNS）</p><span class="no">01</span></div>
+    <span class="how" style="background:#E6EEF8; color:#1E40AF;">事実と数字で伝える</span>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">人気のカラーです</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">ブリーチなしで出せるミルクティーベージュ</span></div>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">駅近のサロンです</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">〇〇駅 東口から徒歩2分</span></div>
+    <p class="foot">AIが学ぶ：サービス・最新情報</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-star" style="color:#F59E0B; margin-right:8px;"></i>お客様の口コミ</p><span class="no">02</span></div>
+    <span class="how" style="background:#FEF3C7; color:#92400E;">「主観」を学習させる</span>
+    <div class="rv"><p class="who"><b>K</b>お客様の口コミ ★★★★★</p><p class="body"><mark>くせ毛</mark>がまとまって、<mark>朝のセットが楽</mark>になりました</p>
+      <div class="att"><span><i class="fas fa-image" style="margin-right:4px;"></i>写真つき</span><span><i class="fas fa-video" style="margin-right:4px;"></i>動画つき</span></div></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-check" style="color:#10B981; margin-right:6px;"></i>キーワード＋写真・動画が◎</p>
+    <p class="foot">AIが学ぶ：人が感じたサービスの感想</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-reply" style="color:#10B981; margin-right:8px;"></i>口コミへの返信</p><span class="no">03</span></div>
+    <span class="how" style="background:#D1FAE5; color:#065F46;">「こだわり」を学習させる</span>
+    <div class="rp"><p class="who"><i class="fas fa-store" style="margin-right:6px;"></i>オーナーからの返信</p><p class="body">ありがとうございます！<mark>髪の内部を補修するトリートメントを組み合わせ</mark>、ダメージを抑えて仕上げています。</p></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-eye" style="color:#2F6BFF; margin-right:6px;"></i>返信もAIは読んでいる</p>
+    <p class="foot">AIが学ぶ：サービスの詳細</p></div>
+</div><div class="cols pane" data-i="2">
+  <div class="cl card"><div class="hd"><p><i class="fas fa-bullhorn" style="color:#2F6BFF; margin-right:8px;"></i>お店の発信（SNS）</p><span class="no">01</span></div>
+    <span class="how" style="background:#E6EEF8; color:#1E40AF;">事実と数字で伝える</span>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">土日もやっています</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">土曜は9:00〜13:00診療（予約優先）</span></div>
+    <div class="ngok ng"><span class="tg" style="background:#94A3B8;">NG</span><span class="tx">最新の設備です</span></div>
+    <div class="ngok ok"><span class="tg" style="background:#2F6BFF;">OK</span><span class="tx">歯科用CTで撮影し、当日に画像で説明</span></div>
+    <p class="foot">AIが学ぶ：サービス・最新情報</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-star" style="color:#F59E0B; margin-right:8px;"></i>お客様の口コミ</p><span class="no">02</span></div>
+    <span class="how" style="background:#FEF3C7; color:#92400E;">「主観」を学習させる</span>
+    <div class="rv"><p class="who"><b>K</b>お客様の口コミ ★★★★★</p><p class="body">院内がとても<mark>清潔</mark>で、先生が<mark>やさしく説明</mark>してくれた</p>
+      <div class="att"><span><i class="fas fa-image" style="margin-right:4px;"></i>写真つき</span><span><i class="fas fa-video" style="margin-right:4px;"></i>動画つき</span></div></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-check" style="color:#10B981; margin-right:6px;"></i>キーワード＋写真・動画が◎</p>
+    <p class="foot">AIが学ぶ：人が感じたサービスの感想</p></div>
+  <div class="cl card"><div class="hd"><p><i class="fas fa-reply" style="color:#10B981; margin-right:8px;"></i>口コミへの返信</p><span class="no">03</span></div>
+    <span class="how" style="background:#D1FAE5; color:#065F46;">「こだわり」を学習させる</span>
+    <div class="rp"><p class="who"><i class="fas fa-store" style="margin-right:6px;"></i>オーナーからの返信</p><p class="body">ありがとうございます。<mark>治療前に画像を見ながら説明する時間</mark>を必ず設けています。</p></div>
+    <p style="margin-top:14px; font-size:14px; font-weight:800; color:#334155;"><i class="fas fa-eye" style="color:#2F6BFF; margin-right:6px;"></i>返信もAIは読んでいる</p>
+    <p class="foot">AIが学ぶ：サービスの詳細</p></div>
+</div>
+  <p class="warn"><i class="fas fa-circle-info" style="margin-right:6px;"></i>医療機関は医療広告ガイドラインに沿った表現に。効果の断定や誇大な表現は避けましょう</p>
+</div>
+<p class="src">参考：Google（マップの「質問」はお店の回答と口コミからAIが回答）、Aggarwal他「GEO」KDD 2024。文例は説明用</p>
+
+</div>
+<script>
+(function(){
+
+var root = (typeof currentSlide !== 'undefined' && currentSlide) ? currentSlide : document.querySelector('.slide-container');
+if (!root) return;
+function onStart(fn) {
+  var running = false;
+  function check() {
+    var on = root.classList.contains('animate-start');
+    if (on && !running) { running = true; fn(); }
+    if (!on) running = false;
+  }
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['class'] });
+  check();
+}
+function q(s) { return root.querySelector(s); }
+function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+function countUp(el, to, ms, delay, dec) {
+  el.textContent = dec ? (0).toFixed(dec) : '0';
+  setTimeout(function () {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / ms, 1);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, delay || 0);
+}
+function typeText(el, text, speed, delay) {
+  el.textContent = '';
+  setTimeout(function () {
+    var i = 0;
+    var timer = setInterval(function () {
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }, delay || 0);
+}
+if (!document.getElementById('presentation-area')) {
+  setTimeout(function () { root.classList.add('is-visible', 'animate-start'); }, 200);
+}
+
+function show(i) {
+  qa('.tab').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-i') == i); });
+  qa('.pane').forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-i') == i); });
+  q('.warn').style.display = (i == 2) ? 'block' : 'none';
+}
+qa('.tab').forEach(function (t) { t.addEventListener('click', function () { show(t.getAttribute('data-i')); }); });
+onStart(function () { show(0); });
+
+})();
+</script>
+</body>
+</html>
