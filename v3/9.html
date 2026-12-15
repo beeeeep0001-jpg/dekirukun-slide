@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container { position: relative; width: 1280px; height: 720px; overflow: hidden; background-color: #F4F7FC; color: #0B162C; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container * { box-sizing: border-box; }
+.slide-container p, .slide-container h1, .slide-container h2, .slide-container h3 { margin: 0; }
+.deco1 { position: absolute; left: 840px; top: -260px; width: 640px; height: 640px; border-radius: 50%; background: #EAF1F9; z-index: 1; }
+.deco2 { position: absolute; left: -200px; top: 450px; width: 520px; height: 520px; border-radius: 50%; background: #E6EEF8; z-index: 1; }
+.label { position: absolute; left: 80px; top: 36px; font-size: 14px; color: #2F6BFF; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; z-index: 5; }
+.label i { margin-right: 8px; }
+.title { position: absolute; left: 80px; top: 62px; width: 1120px; font-size: 32px; font-weight: 900; line-height: 1.3; z-index: 5; }
+.title em { font-style: normal; color: #2F6BFF; }
+.lead { position: absolute; left: 80px; top: 112px; width: 1120px; font-size: 16px; color: #475569; font-weight: 500; z-index: 5; }
+.src { position: absolute; left: 80px; right: 80px; bottom: 16px; font-size: 11px; color: #94A3B8; z-index: 5; line-height: 1.5; }
+.area { position: absolute; left: 80px; top: 150px; width: 1120px; height: 500px; z-index: 5; }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.msg { position: absolute; left: 80px; width: 1120px; height: 64px; border-radius: 12px; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; box-shadow: 0 8px 24px rgba(47,107,255,0.3); z-index: 6; }
+.msg.navy { background: #0B162C; box-shadow: 0 8px 24px rgba(11,22,44,0.25); }
+.msg.red { background: #EF4444; box-shadow: 0 8px 24px rgba(239,68,68,0.3); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.a { opacity: 0; }
+.slide-container.animate-start .a { animation: k8up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .pop { animation: k8pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.slide-container.animate-start .left { animation: k8left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .d1 { animation-delay: 0.3s; }
+.slide-container.animate-start .d2 { animation-delay: 0.6s; }
+.slide-container.animate-start .d3 { animation-delay: 0.9s; }
+.slide-container.animate-start .d4 { animation-delay: 1.2s; }
+.slide-container.animate-start .d5 { animation-delay: 1.5s; }
+.slide-container.animate-start .d6 { animation-delay: 1.8s; }
+.slide-container.animate-start .d7 { animation-delay: 2.1s; }
+.slide-container.animate-start .d8 { animation-delay: 2.4s; }
+.slide-container.animate-start .d9 { animation-delay: 2.7s; }
+.slide-container.animate-start .d10 { animation-delay: 3.0s; }
+.slide-container.animate-start .d11 { animation-delay: 3.3s; }
+.slide-container.animate-start .d12 { animation-delay: 3.6s; }
+@keyframes k8up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes k8pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes k8left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes k8pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes k8blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.eqh { position: absolute; left: 0; top: 0; width: 1120px; display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 32px; font-weight: 900; color: #0B162C; }
+.eqh b { font-size: 14px; font-weight: 900; color: #fff; background: #E11D48; padding: 4px 12px; border-radius: 6px; letter-spacing: 1px; }
+.eq { position: absolute; left: 0; top: 66px; width: 1120px; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.fac { width: 300px; height: 226px; padding: 20px; text-align: center; cursor: pointer; transition: transform 0.3s; position: relative; }
+.fac:hover { transform: translateY(-6px); }
+.fac .en { font-size: 13px; font-weight: 900; letter-spacing: 0.15em; }
+.fac .pre { font-size: 16px; font-weight: 800; color: #64748B; margin-top: 6px; line-height: 1.2; }
+.fac .jp { font-size: 42px; font-weight: 900; line-height: 1.15; }
+.fac .ic { font-size: 28px; margin-top: 6px; }
+.fac .sub { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
+.fac .sub span { font-size: 14px; font-weight: 800; padding: 5px 12px; border-radius: 8px; }
+.fac.trust { border-top: 8px solid #10B981; }
+.fac.trust .en, .fac.trust .jp, .fac.trust .ic { color: #059669; }
+.fac.trust .sub span { background: #D1FAE5; color: #065F46; }
+.fac.fresh { border-top: 8px solid #F97316; }
+.fac.fresh .en, .fac.fresh .jp, .fac.fresh .ic { color: #EA580C; }
+.fac.fresh .sub span { background: #FFEDD5; color: #9A3412; }
+.fac > *:not(.z), .res > *:not(.z) { opacity: 0; transform: translateY(8px); transition: opacity 0.45s ease, transform 0.45s ease; }
+.fac.show > *:not(.z), .res.show > *:not(.z) { opacity: 1; transform: none; }
+.fac .z, .res .z { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 88px; font-weight: 900; color: #CBD5E1; transition: opacity 0.3s; }
+.res .z { color: rgba(255,255,255,0.7); }
+.fac.show .z, .res.show .z { opacity: 0; pointer-events: none; }
+.fac:not(.show) { border-top-color: #E2E8F0 !important; background: #F8FAFC; }
+.op { font-size: 52px; font-weight: 900; color: #94A3B8; }
+.res { width: 300px; height: 226px; padding: 22px; text-align: center; color: #fff; background: linear-gradient(135deg, #5B8CFF, #2F6BFF); box-shadow: 0 10px 28px rgba(47,107,255,0.3); opacity: 0; transition: background 0.4s; }
+.res:not(.show) { background: #CBD5E1; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.res .en { font-size: 13px; font-weight: 900; letter-spacing: 0.15em; color: #C7D7FF; }
+.res .jp { font-size: 40px; font-weight: 900; margin-top: 8px; }
+.res .st { font-size: 18px; font-weight: 900; margin-top: 6px; }
+.res .ic { font-size: 38px; margin-top: 10px; }
+.slide-container.animate-start .res { animation: k8up 0.7s ease 1.4s forwards; }
+.slide-container.animate-start .res.show { opacity: 1; animation: k8pop 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+.concl { position: absolute; left: 0; top: 330px; width: 1120px; height: 80px; border-radius: 14px; background: #EEF4FF; border: 2px solid #93B4FF; color: #0B162C; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; }
+.concl i { color: #2F6BFF; font-size: 24px; }
+.concl .y { color: #2F6BFF; }
+
+</style>
+</head>
+<body style="user-select: none;">
+<div class="slide-container">
+
+<div class="deco1"></div><div class="deco2"></div>
+<p class="label a"><i class="fas fa-square-root-variable"></i>Chapter 03 ・ The AI Search Formula</p>
+<h2 class="title a">AIに選ばれる、<em>AI検索の方程式</em></h2>
+<div class="area" style="top:130px; height:440px;">
+  <p class="eqh a"><b>重要</b>AIO 対策の方程式</p>
+  <div class="eq">
+    <div class="fac trust card pop a d1"><p class="en">ACCURACY</p><p class="pre">情報の</p><p class="jp">正確性</p><i class="fas fa-shield-halved ic"></i><div class="sub"><span>一貫性</span><span>網羅性</span></div><div class="z">?</div></div>
+    <p class="op a d2">×</p>
+    <div class="fac fresh card pop a d3"><p class="en">FRESHNESS</p><p class="pre">情報の</p><p class="jp">鮮度</p><i class="fas fa-seedling ic"></i><div class="sub"><span>最新性</span><span>具体性</span></div><div class="z">?</div></div>
+    <p class="op a d4">＝</p>
+    <div class="res card"><p class="en">RESULT</p><p class="jp">信用度</p><p class="st">AIに選ばれやすい</p><i class="fas fa-thumbs-up ic"></i><div class="z">?</div></div>
+  </div>
+  <div class="concl a d9"><i class="fas fa-lightbulb"></i><span>AIの信用度は、<span class="y">正確な情報が整備された状態</span>で、<span class="y">鮮度の高い情報が配信されること</span>で得られる</span></div>
+</div>
+<div class="msg a d10" style="top:584px;"><i class="fas fa-star"></i>最新のSNS投稿と、実体験を伴う具体的な口コミが重要</div>
+<p class="src">根拠：AIの引用の約8割は公式サイトと店舗情報サイトから（Yext 2026、1.55億件）／AIは通常の検索より約26%新しい情報を引用（Ahrefs、1,700万件）</p>
+
+</div>
+<script>
+(function(){
+
+var root = (typeof currentSlide !== 'undefined' && currentSlide) ? currentSlide : document.querySelector('.slide-container');
+if (!root) return;
+function onStart(fn) {
+  var running = false;
+  function check() {
+    var on = root.classList.contains('animate-start');
+    if (on && !running) { running = true; fn(); }
+    if (!on) running = false;
+  }
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['class'] });
+  check();
+}
+function q(s) { return root.querySelector(s); }
+function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+function countUp(el, to, ms, delay, dec) {
+  el.textContent = dec ? (0).toFixed(dec) : '0';
+  setTimeout(function () {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / ms, 1);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, delay || 0);
+}
+function typeText(el, text, speed, delay) {
+  el.textContent = '';
+  setTimeout(function () {
+    var i = 0;
+    var timer = setInterval(function () {
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }, delay || 0);
+}
+if (!document.getElementById('presentation-area')) {
+  setTimeout(function () { root.classList.add('is-visible', 'animate-start'); }, 200);
+}
+
+var res = q('.res');
+function upd() { res.classList.toggle('show', qa('.fac.show').length === 2); }
+qa('.fac').forEach(function (f) { f.addEventListener('click', function () { f.classList.toggle('show'); upd(); }); });
+onStart(function () { qa('.fac').forEach(function (f) { f.classList.remove('show'); }); upd(); });
+
+})();
+</script>
+</body>
+</html>

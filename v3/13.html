@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container { position: relative; width: 1280px; height: 720px; overflow: hidden; background-color: #F4F7FC; color: #0B162C; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container * { box-sizing: border-box; }
+.slide-container p, .slide-container h1, .slide-container h2, .slide-container h3 { margin: 0; }
+.deco1 { position: absolute; left: 840px; top: -260px; width: 640px; height: 640px; border-radius: 50%; background: #EAF1F9; z-index: 1; }
+.deco2 { position: absolute; left: -200px; top: 450px; width: 520px; height: 520px; border-radius: 50%; background: #E6EEF8; z-index: 1; }
+.label { position: absolute; left: 80px; top: 36px; font-size: 14px; color: #2F6BFF; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; z-index: 5; }
+.label i { margin-right: 8px; }
+.title { position: absolute; left: 80px; top: 62px; width: 1120px; font-size: 32px; font-weight: 900; line-height: 1.3; z-index: 5; }
+.title em { font-style: normal; color: #2F6BFF; }
+.lead { position: absolute; left: 80px; top: 112px; width: 1120px; font-size: 16px; color: #475569; font-weight: 500; z-index: 5; }
+.src { position: absolute; left: 80px; right: 80px; bottom: 16px; font-size: 11px; color: #94A3B8; z-index: 5; line-height: 1.5; }
+.area { position: absolute; left: 80px; top: 150px; width: 1120px; height: 500px; z-index: 5; }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.msg { position: absolute; left: 80px; width: 1120px; height: 64px; border-radius: 12px; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; box-shadow: 0 8px 24px rgba(47,107,255,0.3); z-index: 6; }
+.msg.navy { background: #0B162C; box-shadow: 0 8px 24px rgba(11,22,44,0.25); }
+.msg.red { background: #EF4444; box-shadow: 0 8px 24px rgba(239,68,68,0.3); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.a { opacity: 0; }
+.slide-container.animate-start .a { animation: k12up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .pop { animation: k12pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.slide-container.animate-start .left { animation: k12left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .d1 { animation-delay: 0.3s; }
+.slide-container.animate-start .d2 { animation-delay: 0.6s; }
+.slide-container.animate-start .d3 { animation-delay: 0.9s; }
+.slide-container.animate-start .d4 { animation-delay: 1.2s; }
+.slide-container.animate-start .d5 { animation-delay: 1.5s; }
+.slide-container.animate-start .d6 { animation-delay: 1.8s; }
+.slide-container.animate-start .d7 { animation-delay: 2.1s; }
+.slide-container.animate-start .d8 { animation-delay: 2.4s; }
+.slide-container.animate-start .d9 { animation-delay: 2.7s; }
+.slide-container.animate-start .d10 { animation-delay: 3.0s; }
+.slide-container.animate-start .d11 { animation-delay: 3.3s; }
+.slide-container.animate-start .d12 { animation-delay: 3.6s; }
+@keyframes k12up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes k12pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes k12left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes k12pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes k12blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.role { position: absolute; top: 0; width: 330px; height: 300px; padding: 24px; text-align: center; }
+.role .ic { width: 72px; height: 72px; border-radius: 50%; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 30px; color: #fff; }
+.role h3 { font-size: 20px; font-weight: 900; margin-top: 12px; }
+.role .kw { display: inline-block; margin-top: 10px; font-size: 30px; font-weight: 900; padding: 2px 22px; border-radius: 10px; }
+.role .ex { margin-top: 12px; font-size: 14px; color: #475569; font-weight: 700; background: #F8FAFC; border-radius: 10px; padding: 10px; }
+.role .learn { margin-top: 10px; font-size: 12px; font-weight: 800; color: #94A3B8; }
+.plus { position: absolute; top: 120px; width: 65px; text-align: center; font-size: 44px; font-weight: 900; color: #94A3B8; }
+.down { position: absolute; left: 0; top: 314px; width: 1120px; text-align: center; color: #2F6BFF; font-size: 30px; }
+.slide-container.animate-start .down i { animation: k12bob 1.2s ease-in-out 2.2s infinite; display: inline-block; }
+@keyframes k12bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.brain { position: absolute; left: 160px; top: 360px; width: 800px; height: 80px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 22px; font-weight: 900; color: #fff; background: linear-gradient(90deg, #2F6BFF, #6D28D9); border-radius: 16px; box-shadow: 0 10px 30px rgba(79,70,229,0.35); }
+.brain i { font-size: 30px; }
+
+</style>
+</head>
+<body style="user-select: none;">
+<div class="slide-container">
+
+<div class="deco1"></div><div class="deco2"></div>
+<p class="label a"><i class="fas fa-layer-group"></i>Chapter 04 ・ 3 Roles</p>
+<h2 class="title a">鮮度：AIに新しい情報を届ける<em>3つの方法とその役割</em></h2>
+<div class="area" style="top:150px; height:450px;"><div class="role card pop a d1" style="left:0px;"><div class="ic" style="background:#2F6BFF;"><i class="fas fa-bullhorn"></i></div><h3>お店の発信（SNS）</h3>
+<p class="kw" style="background:#E6EEF8; color:#1E40AF;">事実</p><p class="ex">例：駅から300m・〇〇牛を使用</p><p class="learn">AIが学ぶこと：サービス・最新情報</p></div><p class="plus a d2" style="left:330px;">＋</p><div class="role card pop a d3" style="left:395px;"><div class="ic" style="background:#F59E0B;"><i class="fas fa-star"></i></div><h3>お客様の口コミ</h3>
+<p class="kw" style="background:#FEF3C7; color:#92400E;">主観</p><p class="ex">例：清潔・やさしい・柔らかい</p><p class="learn">AIが学ぶこと：人が感じた感想</p></div><p class="plus a d4" style="left:725px;">＋</p><div class="role card pop a d5" style="left:790px;"><div class="ic" style="background:#10B981;"><i class="fas fa-reply"></i></div><h3>口コミへの返信</h3>
+<p class="kw" style="background:#D1FAE5; color:#065F46;">こだわり</p><p class="ex">例：〇〇県産・14日間熟成</p><p class="learn">AIが学ぶこと：サービスの詳細</p></div>
+  <p class="down a d6"><i class="fas fa-angles-down"></i></p>
+  <div class="brain pop a d7"><i class="fas fa-brain"></i>3つがそろうと、AIがお店を正しく覚えて紹介する</div>
+</div>
+
+</div>
+<script>
+(function(){
+
+var root = (typeof currentSlide !== 'undefined' && currentSlide) ? currentSlide : document.querySelector('.slide-container');
+if (!root) return;
+function onStart(fn) {
+  var running = false;
+  function check() {
+    var on = root.classList.contains('animate-start');
+    if (on && !running) { running = true; fn(); }
+    if (!on) running = false;
+  }
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['class'] });
+  check();
+}
+function q(s) { return root.querySelector(s); }
+function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+function countUp(el, to, ms, delay, dec) {
+  el.textContent = dec ? (0).toFixed(dec) : '0';
+  setTimeout(function () {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / ms, 1);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, delay || 0);
+}
+function typeText(el, text, speed, delay) {
+  el.textContent = '';
+  setTimeout(function () {
+    var i = 0;
+    var timer = setInterval(function () {
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }, delay || 0);
+}
+if (!document.getElementById('presentation-area')) {
+  setTimeout(function () { root.classList.add('is-visible', 'animate-start'); }, 200);
+}
+
+})();
+</script>
+</body>
+</html>

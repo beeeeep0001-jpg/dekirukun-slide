@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container { position: relative; width: 1280px; height: 720px; overflow: hidden; background-color: #F4F7FC; color: #0B162C; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container * { box-sizing: border-box; }
+.slide-container p, .slide-container h1, .slide-container h2, .slide-container h3 { margin: 0; }
+.deco1 { position: absolute; left: 840px; top: -260px; width: 640px; height: 640px; border-radius: 50%; background: #EAF1F9; z-index: 1; }
+.deco2 { position: absolute; left: -200px; top: 450px; width: 520px; height: 520px; border-radius: 50%; background: #E6EEF8; z-index: 1; }
+.label { position: absolute; left: 80px; top: 36px; font-size: 14px; color: #2F6BFF; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; z-index: 5; }
+.label i { margin-right: 8px; }
+.title { position: absolute; left: 80px; top: 62px; width: 1120px; font-size: 32px; font-weight: 900; line-height: 1.3; z-index: 5; }
+.title em { font-style: normal; color: #2F6BFF; }
+.lead { position: absolute; left: 80px; top: 112px; width: 1120px; font-size: 16px; color: #475569; font-weight: 500; z-index: 5; }
+.src { position: absolute; left: 80px; right: 80px; bottom: 16px; font-size: 11px; color: #94A3B8; z-index: 5; line-height: 1.5; }
+.area { position: absolute; left: 80px; top: 150px; width: 1120px; height: 500px; z-index: 5; }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.msg { position: absolute; left: 80px; width: 1120px; height: 64px; border-radius: 12px; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; box-shadow: 0 8px 24px rgba(47,107,255,0.3); z-index: 6; }
+.msg.navy { background: #0B162C; box-shadow: 0 8px 24px rgba(11,22,44,0.25); }
+.msg.red { background: #EF4444; box-shadow: 0 8px 24px rgba(239,68,68,0.3); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.a { opacity: 0; }
+.slide-container.animate-start .a { animation: k9up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .pop { animation: k9pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.slide-container.animate-start .left { animation: k9left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .d1 { animation-delay: 0.3s; }
+.slide-container.animate-start .d2 { animation-delay: 0.6s; }
+.slide-container.animate-start .d3 { animation-delay: 0.9s; }
+.slide-container.animate-start .d4 { animation-delay: 1.2s; }
+.slide-container.animate-start .d5 { animation-delay: 1.5s; }
+.slide-container.animate-start .d6 { animation-delay: 1.8s; }
+.slide-container.animate-start .d7 { animation-delay: 2.1s; }
+.slide-container.animate-start .d8 { animation-delay: 2.4s; }
+.slide-container.animate-start .d9 { animation-delay: 2.7s; }
+.slide-container.animate-start .d10 { animation-delay: 3.0s; }
+.slide-container.animate-start .d11 { animation-delay: 3.3s; }
+.slide-container.animate-start .d12 { animation-delay: 3.6s; }
+@keyframes k9up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes k9pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes k9left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes k9pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes k9blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.cd { position: absolute; top: 0; height: 392px; padding: 18px 24px 16px; display: flex; flex-direction: column; }
+.L { left: 0; width: 540px; }
+.R { right: 0; width: 540px; }
+.lb { display: inline-flex; align-self: flex-start; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 900; color: #fff; background: #2F6BFF; }
+.hl { margin-top: 8px; font-size: 20px; font-weight: 900; line-height: 1.4; color: #0B162C; }
+.hl em { font-style: normal; color: #E11D48; }
+.R .hl em { color: #2F6BFF; }
+.row { display: flex; gap: 10px; margin-top: 14px; }
+.site { flex: 1; border: 1px solid #E2E8F0; border-radius: 12px; padding: 8px 9px; background: #F8FAFC; }
+.sn { font-size: 12.5px; font-weight: 900; display: flex; align-items: center; gap: 6px; padding-bottom: 6px; border-bottom: 1px solid #E2E8F0; white-space: nowrap; }
+.kv { margin-top: 6px; padding: 4px 6px; border-radius: 7px; font-size: 11.5px; white-space: nowrap; letter-spacing: -0.02em; line-height: 1.4; border: 2px solid transparent; transition: all 0.5s; }
+.kv .k { display: block; font-size: 9.5px; font-weight: 800; color: #94A3B8; }
+.kv b { font-weight: 800; color: #1E293B; }
+.kv.ng { border-color: #FCA5A5; background: #FEF2F2; } .kv.ng b { color: #DC2626; }
+.kv.fixed { border-color: #6EE7B7; background: #ECFDF5; } .kv.fixed b { color: #047857; }
+.ai { margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 12px; background: #FEF2F2; color: #DC2626; font-weight: 900; font-size: 15px; line-height: 1.45; transition: all 0.5s; }
+.ai.ok { background: #ECFDF5; color: #047857; }
+.ai .rb { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.fx { margin-left: auto; flex: none; background: #2F6BFF; color: #fff; border: none; border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.slide-container.animate-start .fx { animation: k9pulse 1.4s ease-in-out 2.4s infinite; }
+.cv2 { margin-top: 8px; border: 2px solid #E2E8F0; border-radius: 14px; padding: 8px 14px; background: #F8FAFC; transition: all 0.5s; }
+.cv2.big { border-color: #2F6BFF; background: #EFF6FF; }
+.ctop { display: flex; align-items: center; gap: 10px; }
+.cnt { font-size: 15px; font-weight: 900; color: #0B162C; white-space: nowrap; }
+.cnt b { font-size: 30px; font-weight: 900; }
+.cnt b.ok { color: #059669; } .cnt span { color: #94A3B8; }
+.cnt small { display: block; font-size: 11.5px; font-weight: 800; color: #64748B; }
+.up { margin-left: auto; flex: none; background: #2F6BFF; color: #fff; border: none; border-radius: 999px; padding: 9px 18px; font-size: 13.5px; font-weight: 800; cursor: pointer; font-family: inherit; }
+.slide-container.animate-start .up { animation: k9pulse 1.4s ease-in-out 3s infinite; }
+.ds2 { display: grid; grid-template-columns: repeat(25, 11px); justify-content: space-between; row-gap: 3px; margin-top: 6px; min-height: 11px; align-content: start; }
+.ds2 .dt { display: block; width: 11px; height: 11px; border-radius: 50%; background: #10B981; transform: scale(0); transition: transform 0.25s; }
+.ds2 .dt.r { background: #FCA5A5; }
+.ds2 .dt.on { transform: scale(1); }
+.ds2 .dt.hd { display: none; }
+.mt2 { display: flex; align-items: center; gap: 10px; margin-top: 6px; font-size: 12px; font-weight: 800; color: #64748B; }
+.gb2 { flex: 1; height: 14px; border-radius: 999px; background: #E2E8F0; overflow: hidden; }
+.gb2 i { display: block; height: 100%; width: 0; border-radius: 999px; background: #FCA5A5; transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1), background 0.6s; }
+.big .gb2 i { background: linear-gradient(90deg, #34D399, #059669); }
+.tv2 { flex: none; width: 104px; text-align: center; font-size: 13.5px; font-weight: 900; padding: 5px 0; border-radius: 999px; background: #FEE2E2; color: #B91C1C; transition: all 0.4s; }
+.big .tv2 { background: #DCFCE7; color: #047857; animation: k9pop 0.5s cubic-bezier(0.34,1.56,0.64,1); }
+.nt { margin-top: auto; min-height: 64px; padding: 10px 14px; border-radius: 10px; background: #FEF2F2; font-size: 12.5px; font-weight: 800; color: #B91C1C; display: flex; gap: 8px; align-items: center; line-height: 1.5; transition: background 0.5s, color 0.5s; }
+.nt.good { background: #ECFDF5 !important; color: #047857 !important; }
+.x { position: absolute; left: 534px; top: 170px; width: 52px; height: 52px; border-radius: 50%; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; z-index: 3; box-shadow: 0 8px 20px rgba(11,22,44,0.2); opacity: 0; }
+.slide-container.animate-start .x { animation: k9pop 0.5s cubic-bezier(0.34,1.56,0.64,1) 0.9s forwards; }
+.msg .y { color: #FFE680; }
+
+</style>
+</head>
+<body style="user-select: none;">
+<div class="slide-container">
+
+<div class="deco1"></div><div class="deco2"></div>
+<p class="label a"><i class="fas fa-shield-halved"></i>Chapter 03 ・ Trust</p>
+<h2 class="title a">信用度：AIの信用度は、情報の<em>「正確性」</em>と<em>「網羅性」</em>で決まる</h2>
+<div class="area" style="top:132px; height:440px;">
+  <div class="cd L card a d1"><p class="lb"><i class="fas fa-bullseye"></i>正確性</p>
+    <p class="hl">情報が <em>1 つでも違う</em>と、<br/>AI は「どれが正しい？」と迷う</p>
+    <div class="row"><div class="site"><p class="sn"><i class="fab fa-google" style="color:#2F6BFF;"></i>Googleマップ</p><div class="kv"><span class="k">住所</span><b>茶屋町1-2 〇〇ビル6F</b></div><div class="kv"><span class="k">営業時間</span><b>11:00〜23:00</b></div></div><div class="site"><p class="sn"><i class="fas fa-utensils" style="color:#F59E0B;"></i>口コミサイト</p><div class="kv ng" data-old="茶屋町1-2 6F" data-new="茶屋町1-2 〇〇ビル6F"><span class="k">住所</span><b class="val">茶屋町1-2 6F</b></div><div class="kv"><span class="k">営業時間</span><b>11:00〜23:00</b></div></div><div class="site"><p class="sn"><i class="fas fa-globe" style="color:#10B981;"></i>公式サイト</p><div class="kv"><span class="k">住所</span><b>茶屋町1-2 〇〇ビル6F</b></div><div class="kv ng" data-old="11:00〜22:00" data-new="11:00〜23:00"><span class="k">営業時間</span><b class="val">11:00〜22:00</b></div></div></div>
+    <div class="ai a d3"><span class="rb"><i class="fas fa-robot"></i></span><span class="vt"></span><button class="fx">そろえる</button></div>
+  </div>
+  <p class="x"><i class="fas fa-plus"></i></p>
+  <div class="cd R card a d2"><p class="lb"><i class="fas fa-layer-group"></i>網羅性</p>
+    <p class="hl">正しい情報が<em>多くの場所</em>に載るほど、<br/>AI の信用は強くなる</p>
+    <div class="cv2 a d4">
+      <div class="ctop"><p class="cnt"><b class="ok">8</b><span> / </span><b class="all">10</b> か所<small>で正しい情報がそろっている</small></p><button class="up"><i class="fas fa-plus"></i> 掲載箇所を増やす</button></div>
+      <div class="ds2"><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt r"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i><i class="dt"></i></div>
+      <div class="mt2">AI の確信度<span class="gb2"><i></i></span><span class="tv2"></span></div>
+    </div>
+    <p class="nt a d6"><i class="fas fa-triangle-exclamation ni"></i><span class="ntx">間違った情報のまま掲載先を増やすと、間違いが広がるだけ。<br/>だから「正確性」がすべての土台。</span></p>
+  </div>
+</div>
+<div class="msg a d8" style="top:552px; height:72px;"><i class="fas fa-link"></i><span><span class="y">「正確な情報」</span>が<span class="y">「より多くの場所」</span>を網羅している状態が、AI に最も信用される</span></div>
+<p class="src">ビル名の有無（「〇〇ビル6F」と「6F」）などの表記ゆれも、AIが同じお店だと判断しにくくなる原因に。画面・サイト数は説明用の例</p>
+
+</div>
+<script>
+(function(){
+
+var root = (typeof currentSlide !== 'undefined' && currentSlide) ? currentSlide : document.querySelector('.slide-container');
+if (!root) return;
+function onStart(fn) {
+  var running = false;
+  function check() {
+    var on = root.classList.contains('animate-start');
+    if (on && !running) { running = true; fn(); }
+    if (!on) running = false;
+  }
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['class'] });
+  check();
+}
+function q(s) { return root.querySelector(s); }
+function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+function countUp(el, to, ms, delay, dec) {
+  el.textContent = dec ? (0).toFixed(dec) : '0';
+  setTimeout(function () {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / ms, 1);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, delay || 0);
+}
+function typeText(el, text, speed, delay) {
+  el.textContent = '';
+  setTimeout(function () {
+    var i = 0;
+    var timer = setInterval(function () {
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }, delay || 0);
+}
+if (!document.getElementById('presentation-area')) {
+  setTimeout(function () { root.classList.add('is-visible', 'animate-start'); }, 200);
+}
+
+function setF(on) {
+  qa('.kv[data-old]').forEach(function (k) { k.classList.toggle('ng', !on); k.classList.toggle('fixed', on); k.querySelector('.val').textContent = on ? k.getAttribute('data-new') : k.getAttribute('data-old'); });
+  q('.ai').classList.toggle('ok', on);
+  q('.vt').textContent = on ? 'AI「どこも同じ情報。安心して紹介できる」' : 'AI「情報がバラバラ…紹介はやめておこう」';
+  q('.fx').textContent = on ? '元に戻す' : 'そろえる';
+}
+var timers = [];
+function setC(big, delay) {
+  timers.forEach(clearTimeout); timers = [];
+  var n = big ? 100 : 10, ds = qa('.ds2 .dt'), box = q('.cv2');
+  box.classList.toggle('big', big);
+  q('.nt').classList.toggle('good', big);
+  q('.ni').className = big ? 'fas fa-circle-check ni' : 'fas fa-triangle-exclamation ni';
+  q('.ntx').innerHTML = big ? '正確な情報が多くの場所に広がり、AI の信用度がアップ！<br/>AI がお店を自信を持って紹介できる状態に。' : '間違った情報のまま掲載先を増やすと、間違いが広がるだけ。<br/>だから「正確性」がすべての土台。';
+  q('.cnt .ok').textContent = big ? '90' : '8'; q('.cnt .all').textContent = big ? '100' : '10';
+  q('.tv2').innerHTML = big ? '<i class="fas fa-arrow-up"></i> 信用度 UP' : '信用度 低';
+  q('.up').innerHTML = big ? '<i class="fas fa-rotate-left"></i> 元に戻す' : '<i class="fas fa-plus"></i> 掲載箇所を増やす';
+  ds.forEach(function (d, k) { if (k >= n) d.classList.remove('on'); });
+  ds.forEach(function (d, k) { d.classList.toggle('hd', k >= n); });
+  if (!big) ds.forEach(function (d, k) { if (k < n && !delay) d.classList.add('on'); });
+  var start = big ? 10 : 0, step = big ? 12 : 60;
+  if (delay || big) for (var k = start; k < n; k++) (function (d, t) { timers.push(setTimeout(function () { d.classList.add('on'); }, t)); })(ds[k], (delay || 0) + (k - start) * step);
+  var bar = q('.gb2 i'); if (delay) bar.style.width = '0';
+  timers.push(setTimeout(function () { bar.style.width = big ? '93%' : '30%'; }, (delay || 0) + (big ? 500 : 600)));
+}
+var cb = false; q('.up').addEventListener('click', function () { cb = !cb; setC(cb, 0); });
+var fx = false; q('.fx').addEventListener('click', function () { fx = !fx; setF(fx); });
+onStart(function () {
+  fx = false; setF(false);
+  cb = false; setC(false, 1500);
+});
+
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<style>
+
+body { margin: 0; padding: 0; overflow: hidden; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container { position: relative; width: 1280px; height: 720px; overflow: hidden; background-color: #F4F7FC; color: #0B162C; font-family: 'Noto Sans JP', sans-serif; }
+.slide-container * { box-sizing: border-box; }
+.slide-container p, .slide-container h1, .slide-container h2, .slide-container h3 { margin: 0; }
+.deco1 { position: absolute; left: 840px; top: -260px; width: 640px; height: 640px; border-radius: 50%; background: #EAF1F9; z-index: 1; }
+.deco2 { position: absolute; left: -200px; top: 450px; width: 520px; height: 520px; border-radius: 50%; background: #E6EEF8; z-index: 1; }
+.label { position: absolute; left: 80px; top: 36px; font-size: 14px; color: #2F6BFF; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; z-index: 5; }
+.label i { margin-right: 8px; }
+.title { position: absolute; left: 80px; top: 62px; width: 1120px; font-size: 32px; font-weight: 900; line-height: 1.3; z-index: 5; }
+.title em { font-style: normal; color: #2F6BFF; }
+.lead { position: absolute; left: 80px; top: 112px; width: 1120px; font-size: 16px; color: #475569; font-weight: 500; z-index: 5; }
+.src { position: absolute; left: 80px; right: 80px; bottom: 16px; font-size: 11px; color: #94A3B8; z-index: 5; line-height: 1.5; }
+.area { position: absolute; left: 80px; top: 150px; width: 1120px; height: 500px; z-index: 5; }
+.card { background: #FFFFFF; border-radius: 16px; box-shadow: 0 8px 24px rgba(11,22,44,0.07); }
+.msg { position: absolute; left: 80px; width: 1120px; height: 64px; border-radius: 12px; background: #2F6BFF; color: #fff; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: 22px; font-weight: 900; box-shadow: 0 8px 24px rgba(47,107,255,0.3); z-index: 6; }
+.msg.navy { background: #0B162C; box-shadow: 0 8px 24px rgba(11,22,44,0.25); }
+.msg.red { background: #EF4444; box-shadow: 0 8px 24px rgba(239,68,68,0.3); }
+.pill { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; }
+.a { opacity: 0; }
+.slide-container.animate-start .a { animation: k51up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .pop { animation: k51pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.slide-container.animate-start .left { animation: k51left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.slide-container.animate-start .d1 { animation-delay: 0.3s; }
+.slide-container.animate-start .d2 { animation-delay: 0.6s; }
+.slide-container.animate-start .d3 { animation-delay: 0.9s; }
+.slide-container.animate-start .d4 { animation-delay: 1.2s; }
+.slide-container.animate-start .d5 { animation-delay: 1.5s; }
+.slide-container.animate-start .d6 { animation-delay: 1.8s; }
+.slide-container.animate-start .d7 { animation-delay: 2.1s; }
+.slide-container.animate-start .d8 { animation-delay: 2.4s; }
+.slide-container.animate-start .d9 { animation-delay: 2.7s; }
+.slide-container.animate-start .d10 { animation-delay: 3.0s; }
+.slide-container.animate-start .d11 { animation-delay: 3.3s; }
+.slide-container.animate-start .d12 { animation-delay: 3.6s; }
+@keyframes k51up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes k51pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
+@keyframes k51left { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: none; } }
+@keyframes k51pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes k51blink { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.kpis { position: absolute; left: 0; top: 0; width: 1120px; display: flex; gap: 14px; }
+.kpi { flex: 1; height: 96px; padding: 12px 18px; display: flex; align-items: center; gap: 14px; }
+.kpi .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
+.kpi .t p:first-child { font-size: 13px; font-weight: 800; color: #64748B; }
+.kpi .t p.v { font-size: 34px; font-weight: 900; line-height: 1.1; }
+.kpi .t p.s { font-size: 11.5px; font-weight: 700; color: #94A3B8; }
+.chart { position: absolute; left: 0; top: 112px; width: 680px; height: 330px; padding: 14px 20px; }
+.chart h3 { font-size: 15px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+.lg { margin-left: auto; display: flex; gap: 12px; font-size: 11.5px; font-weight: 800; color: #64748B; }
+.lg i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.bars { position: absolute; left: 20px; right: 20px; bottom: 30px; height: 250px; display: flex; align-items: flex-end; gap: 8px; border-bottom: 2px solid #CBD5E1; }
+.mc { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.mc.aft { background: linear-gradient(transparent, rgba(47,107,255,0.06)); border-radius: 8px 8px 0 0; }
+.pair { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 3px; }
+.b25, .b26 { width: 20px; height: 0; border-radius: 4px 4px 0 0; transition: height 1s cubic-bezier(0.16,1,0.3,1); }
+.b25 { background: #CBD5E1; }
+.b26 { background: #93B4FF; }
+.mc.aft .b26 { background: #2F6BFF; }
+.gp { position: relative; z-index: 2; font-size: 11px; font-weight: 900; color: #059669; background: #ECFDF5; border: 1px solid #A7F3D0; border-radius: 999px; padding: 1px 6px; margin-bottom: 5px; opacity: 0; white-space: nowrap; }
+.gp.big { color: #fff; background: #EF4444; border-color: #EF4444; font-size: 12px; }
+.slide-container.animate-start .gp { animation: k51pop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.amt { position: relative; z-index: 2; font-size: 11.5px; font-weight: 900; color: #334155; margin-bottom: 3px; white-space: nowrap; background: #fff; padding: 0 4px; border-radius: 4px; }
+.amt.over { color: #2F6BFF; font-size: 12.5px; }
+.line5 { position: absolute; left: 0; right: 0; border-top: 2px dashed #F59E0B; z-index: 0; pointer-events: none; }
+.line5 span { position: absolute; left: 0; top: -18px; z-index: 3; font-size: 10.5px; font-weight: 900; color: #B45309; background: #FFFBEB; padding: 1px 6px; border-radius: 6px; }
+.mn { position: absolute; bottom: -24px; font-size: 12px; font-weight: 800; color: #475569; }
+.mk { position: absolute; top: -2px; left: 50%; transform: translateX(-50%); background: #0B162C; color: #fff; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 6px; white-space: nowrap; }
+.why { position: absolute; left: 696px; top: 112px; width: 424px; height: 330px; padding: 16px 20px; }
+.why h3 { font-size: 15px; font-weight: 900; }
+.wi { display: flex; gap: 10px; margin-top: 7px; align-items: flex-start; }
+.wi .n { flex: none; width: 30px; height: 30px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 15px; color: #fff; }
+.wi p { font-size: 11.5px; color: #475569; font-weight: 600; line-height: 1.45; }
+.wi p b { display: block; font-size: 14px; color: #0B162C; font-weight: 900; }
+.wi p em { font-style: normal; color: #2F6BFF; font-weight: 900; }
+.rec { margin-top: 8px; border-radius: 10px; background: #FEF2F2; border: 2px solid #EF4444; padding: 8px 10px; display: flex; gap: 10px; align-items: center; }
+.rec i { font-size: 22px; color: #EF4444; }
+.rec p { font-size: 11.5px; font-weight: 700; color: #7F1D1D; line-height: 1.45; }
+.rec p b { display: block; font-size: 14px; color: #B91C1C; font-weight: 900; }
+.slide-container.animate-start .rec { animation: k51up 0.7s cubic-bezier(0.16,1,0.3,1) 2.6s forwards, k51pulse 2s ease-in-out 3.6s infinite; }
+
+</style>
+</head>
+<body style="user-select: none;">
+<div class="slide-container">
+
+<div class="deco1"></div><div class="deco2"></div>
+<p class="label a"><i class="fas fa-trophy"></i>Success Stories ・ 導入事例</p>
+<h2 class="title a">焼肉 錦（大阪・難波）様：導入5か月で、<em>9月の売上が前年のほぼ2倍</em>に</h2>
+<div class="area" style="top:122px; height:450px;">
+  <div class="kpis">
+    <div class="kpi card a d1"><span class="ic" style="background:#2F6BFF;"><i class="fas fa-yen-sign"></i></span><div class="t"><p>1〜9月 累計売上</p><p class="v" style="color:#2F6BFF;">+<span class="cnt" data-to="39.3">0</span>%</p><p class="s">¥3,037万 → ¥4,230万（+¥1,193万）</p></div></div>
+    <div class="kpi card a d2"><span class="ic" style="background:#10B981;"><i class="fas fa-users"></i></span><div class="t"><p>1〜9月 累計客数</p><p class="v" style="color:#059669;">+<span class="cnt" data-to="42.6">0</span>%</p><p class="s">1,536組 → 2,191組（+655組）</p></div></div>
+    <div class="kpi card a d3"><span class="ic" style="background:#EF4444;"><i class="fas fa-fire"></i></span><div class="t"><p>9月の売上（前年同月比）</p><p class="v" style="color:#EF4444;">+<span class="cnt" data-to="96.6">0</span>%</p><p class="s">¥6,170,321（前年のほぼ2倍）</p></div></div>
+  </div>
+  <div class="chart card a d4"><h3><i class="fas fa-chart-column" style="color:#2F6BFF;"></i>月別売上（前年同月比）<span class="lg"><span><i style="background:#CBD5E1;"></i>2025年</span><span><i style="background:#2F6BFF;"></i>2026年</span></span></h3>
+    <div class="bars"><div class="mc">
+  <p class="gp" style="animation-delay:0.90s">+18.4%</p>
+  <p class="amt">348万</p>
+  <div class="pair"><div class="b25" data-h="75"></div><div class="b26" data-h="88"></div></div>
+  <p class="mn">1月</p></div><div class="mc">
+  <p class="gp" style="animation-delay:1.02s">+6.2%</p>
+  <p class="amt">357万</p>
+  <div class="pair"><div class="b25" data-h="85"></div><div class="b26" data-h="91"></div></div>
+  <p class="mn">2月</p></div><div class="mc">
+  <p class="gp" style="animation-delay:1.14s">+0.2%</p>
+  <p class="amt">390万</p>
+  <div class="pair"><div class="b25" data-h="99"></div><div class="b26" data-h="99"></div></div>
+  <p class="mn">3月</p></div><div class="mc aft">
+  <p class="gp" style="animation-delay:1.26s">+13.8%</p>
+  <p class="amt">417万</p>
+  <div class="pair"><div class="b25" data-h="93"></div><div class="b26" data-h="106"></div></div>
+  <p class="mn">4月</p><span class="mk">導入</span></div><div class="mc aft">
+  <p class="gp" style="animation-delay:1.38s">+30.7%</p>
+  <p class="amt">488万</p>
+  <div class="pair"><div class="b25" data-h="95"></div><div class="b26" data-h="124"></div></div>
+  <p class="mn">5月</p></div><div class="mc aft">
+  <p class="gp" style="animation-delay:1.50s">+35.5%</p>
+  <p class="amt">408万</p>
+  <div class="pair"><div class="b25" data-h="76"></div><div class="b26" data-h="103"></div></div>
+  <p class="mn">6月</p></div><div class="mc aft">
+  <p class="gp big" style="animation-delay:1.62s">+84.4%</p>
+  <p class="amt over">585万</p>
+  <div class="pair"><div class="b25" data-h="81"></div><div class="b26" data-h="148"></div></div>
+  <p class="mn">7月</p></div><div class="mc aft">
+  <p class="gp big" style="animation-delay:1.74s">+79.4%</p>
+  <p class="amt over">621万</p>
+  <div class="pair"><div class="b25" data-h="88"></div><div class="b26" data-h="158"></div></div>
+  <p class="mn">8月</p></div><div class="mc aft">
+  <p class="gp big" style="animation-delay:1.86s">+96.6%</p>
+  <p class="amt over">617万</p>
+  <div class="pair"><div class="b25" data-h="80"></div><div class="b26" data-h="157"></div></div>
+  <p class="mn">9月</p></div><div class="line5" style="bottom:127px;"><span>月500万円ライン</span></div></div>
+  </div>
+  <div class="why card a d5"><h3><i class="fas fa-magnifying-glass-chart" style="color:#2F6BFF; margin-right:8px;"></i>何が変わったのか</h3>
+    <div class="rec a"><i class="fas fa-medal"></i><p><b>7・8・9月と3か月連続で月500万円超え</b>これまで12月以外で月500万円を超えたことがなかったお店が達成</p></div>
+    <div class="wi a d6"><span class="n" style="background:#F59E0B;"><i class="fas fa-star"></i></span><p><b>Googleの口コミ収集を強化</b>4月の導入以降、前年比の伸びが拡大。7〜9月は<em>+80〜97%</em></p></div>
+    <div class="wi a d7"><span class="n" style="background:#2F6BFF;"><i class="fas fa-user-plus"></i></span><p><b>新規のお客様が約半数に</b>一見客の比率 7月55.6%・8月48.1%・9月50.0%</p></div>
+    <div class="wi a d8"><span class="n" style="background:#10B981;"><i class="fas fa-plane-arrival"></i></span><p><b>インバウンドも着実に増加</b>6月39組 → 9月<em>69組</em>（9月売上 約¥101万）</p></div>
+    <div class="wi a d9"><span class="n" style="background:#8B5CF6;"><i class="fas fa-arrow-trend-up"></i></span><p><b>単価も上向き</b>グループ単価 7月+約¥2,272・9月+約¥1,895</p></div>
+  </div>
+</div>
+<div class="msg a d10" style="top:588px;"><i class="fas fa-check-double"></i>来店数・売上・単価のすべてが上向きに。12月以外で初めて、3か月連続で月500万円を突破</div>
+<p class="src">出典：焼肉 錦 月別業績把握レポート（2025年・2026年 1〜9月の月次売上集計）。2025年の棒は前年同月比から算出。※因果の判断には継続した観測が必要</p>
+
+</div>
+<script>
+(function(){
+
+var root = (typeof currentSlide !== 'undefined' && currentSlide) ? currentSlide : document.querySelector('.slide-container');
+if (!root) return;
+function onStart(fn) {
+  var running = false;
+  function check() {
+    var on = root.classList.contains('animate-start');
+    if (on && !running) { running = true; fn(); }
+    if (!on) running = false;
+  }
+  new MutationObserver(check).observe(root, { attributes: true, attributeFilter: ['class'] });
+  check();
+}
+function q(s) { return root.querySelector(s); }
+function qa(s) { return Array.prototype.slice.call(root.querySelectorAll(s)); }
+function countUp(el, to, ms, delay, dec) {
+  el.textContent = dec ? (0).toFixed(dec) : '0';
+  setTimeout(function () {
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var p = Math.min((t - t0) / ms, 1);
+      var v = to * (1 - Math.pow(1 - p, 3));
+      el.textContent = dec ? v.toFixed(dec) : Math.round(v).toString();
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }, delay || 0);
+}
+function typeText(el, text, speed, delay) {
+  el.textContent = '';
+  setTimeout(function () {
+    var i = 0;
+    var timer = setInterval(function () {
+      i++; el.textContent = text.slice(0, i);
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+  }, delay || 0);
+}
+if (!document.getElementById('presentation-area')) {
+  setTimeout(function () { root.classList.add('is-visible', 'animate-start'); }, 200);
+}
+
+onStart(function () {
+  qa('.b25, .b26').forEach(function (b) { b.style.height = '0'; });
+  qa('.mc').forEach(function (m, i) { setTimeout(function () { m.querySelectorAll('.b25, .b26').forEach(function (b) { b.style.height = b.getAttribute('data-h') + 'px'; }); }, 600 + i * 110); });
+  qa('.cnt').forEach(function (c, i) { countUp(c, +c.getAttribute('data-to'), 1400, 400 + i * 300, 1); });
+});
+
+})();
+</script>
+</body>
+</html>
